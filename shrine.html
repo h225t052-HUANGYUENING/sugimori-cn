@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杉鳴神社 公式案内</title>
+<style>
+:root{
+  --ink:#1f2b37;
+  --muted:#6c7a86;
+  --line:#ddd6c8;
+  --bg:#f7f3ea;
+  --card:#fffdf8;
+  --deep:#2f4a3d;
+  --green:#496b52;
+  --gold:#b58a44;
+  --red:#8b2f2f;
+  --cream:#fbf6e9;
+  --shadow:0 14px 34px rgba(47,58,45,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
+  line-height:1.8;
+}
+a{color:var(--deep);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{
+  background:#fffdf8;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.top-inner{
+  max-width:1040px;
+  height:64px;
+  margin:0 auto;
+  padding:0 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.back{
+  font-size:13px;
+  color:#7a6f61;
+}
+.brand{
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#263b31;
+}
+.nav{
+  display:flex;
+  gap:18px;
+  font-size:13px;
+  color:#6d6255;
+}
+.nav a{color:#6d6255}
+
+.hero{
+  max-width:1040px;
+  margin:28px auto 0;
+  padding:0 22px;
+}
+.visual{
+  position:relative;
+  min-height:360px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:
+    linear-gradient(90deg,rgba(27,43,35,.70),rgba(27,43,35,.25)),
+    url("suginarijinja.png") center/cover no-repeat;
+}
+.visual-text{
+  position:absolute;
+  left:36px;
+  bottom:34px;
+  color:white;
+  max-width:620px;
+}
+.kicker{
+  display:inline-block;
+  font-size:12px;
+  letter-spacing:.12em;
+  border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.16);
+  border-radius:999px;
+  padding:5px 12px;
+  margin-bottom:12px;
+}
+h1{
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:40px;
+  line-height:1.25;
+  letter-spacing:.14em;
+  margin:0 0 10px;
+}
+.lead{
+  margin:0;
+  font-size:15px;
+  color:rgba(255,255,255,.92);
+}
+
+.wrap{
+  max-width:1040px;
+  margin:24px auto 40px;
+  padding:0 22px;
+}
+.noticebar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:#fffdf8;
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 8px 22px rgba(47,58,45,.06);
+  padding:14px 18px;
+  margin-bottom:18px;
+}
+.noticebar .label{
+  background:#efe3c7;
+  color:#7a5623;
+  border-radius:999px;
+  padding:3px 10px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.noticebar p{
+  margin:0;
+  font-size:14px;
+  color:#4f5b55;
+}
+
+.main{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:22px;
+  align-items:start;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:28px;
+}
+.side{
+  background:#fffdf8;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 10px 24px rgba(47,58,45,.07);
+  padding:22px;
+  position:sticky;
+  top:84px;
+}
+.section{
+  padding:8px 0 28px;
+  border-bottom:1px solid #e7dfcf;
+}
+.section:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+.heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.mark{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#efe3c7;
+  color:#80602c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+}
+h2{
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:23px;
+  letter-spacing:.08em;
+  margin:0;
+  color:#243a30;
+}
+h3{
+  font-size:16px;
+  margin:18px 0 8px;
+  color:#2d4237;
+}
+p{margin:10px 0}
+.keyword{
+  font-weight:700;
+  color:#7a4a18;
+  background:linear-gradient(transparent 62%,rgba(214,174,103,.35) 62%);
+}
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
+.info-list{
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+}
+.info-list li{
+  border-top:1px solid #eadfce;
+  padding:11px 0;
+  font-size:14px;
+}
+.info-list li:first-child{border-top:0}
+.info-list b{
+  display:block;
+  color:#7a5623;
+  font-size:12px;
+  margin-bottom:2px;
+}
+.festival-box{
+  background:#fbf6e9;
+  border-left:4px solid var(--gold);
+  padding:14px 16px;
+  border-radius:10px;
+  margin-top:14px;
+}
+.address{
+  background:#f6f1e7;
+  border:1px solid #e5d8c1;
+  border-radius:14px;
+  padding:16px;
+  margin-top:12px;
+}
+.footer{
+  max-width:1040px;
+  margin:30px auto 20px;
+  padding:0 22px;
+  text-align:center;
+  font-size:12px;
+  color:#8a97a4;
+}
+
+@media(max-width:780px){
+  .nav{display:none}
+  .top-inner{height:56px;padding:0 16px}
+  .brand{font-size:17px}
+  .hero{margin-top:18px;padding:0 14px}
+  .visual{min-height:300px}
+  .visual-text{left:22px;right:22px;bottom:24px}
+  h1{font-size:31px}
+  .wrap{padding:0 14px}
+  .main{grid-template-columns:1fr}
+  .side{position:static}
+  .card{padding:22px}
+  .noticebar{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="index.html">← 戻る</a>
+    <div class="brand">杉鳴神社</div>
+    <nav class="nav">
+      <a href="#about">由緒</a>
+      <a href="#kami">御祭神</a>
+      <a href="#festival">祭事</a>
+      <a href="#access">交通案内</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="visual">
+    <div class="visual-text">
+      <div class="kicker">SUGINARI JINJA OFFICIAL GUIDE</div>
+      <h1>杉鳴神社</h1>
+      <p class="lead">
+        杉守山のふもと、杉林の音を神の声として伝えてきた小さな社。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="noticebar">
+    <span class="label">お知らせ</span>
+    <p>令和八年の巡山祭は四月二十一日に斎行されました。境内での撮影は案内表示に従ってください。</p>
+  </div>
+
+  <div class="main">
+
+    <main class="card">
+
+      <section class="section" id="about">
+        <div class="heading">
+          <div class="mark">一</div>
+          <h2>由緒</h2>
+        </div>
+        <p>
+          杉鳴神社は、杉守山のふもとに鎮座する小さな社です。
+          村では古くから、山の杉林を渡る風の音を「杉鳴り」と呼び、
+          その響きを神の声として聞いてきたと伝えられています。
+        </p>
+        <p>
+          現在の社殿は後年に整えられたものですが、村の人々は春の山入りの前後に参拝し、
+          山の安全と暮らしの平穏を祈ってきました。
+        </p>
+      </section>
+
+      <section class="section" id="kami">
+        <div class="heading">
+          <div class="mark">二</div>
+          <h2>御祭神　杉鳴様</h2>
+        </div>
+        <p>
+          当社の御祭神は、杉の神とされる
+          <span class="keyword">杉鳴様</span>です。
+          杉守山に生きる木々、風、山道を守る神として、地域の人々から敬われてきました。
+        </p>
+        <p>
+          杉鳴様は、強く願いを叶える神というよりも、
+          道に迷わぬこと、山で怪我をしないこと、家へ無事に帰ることを見守る神とされています。
+          そのため参拝の際には、願い事だけでなく、日々の無事への感謝を静かに捧げる習わしがあります。
+        </p>
+      </section>
+
+      <section class="section" id="festival">
+        <div class="heading">
+          <div class="mark">三</div>
+          <h2>巡山祭</h2>
+        </div>
+        <p>
+          <span class="keyword">巡山祭</span>は、春に行われる杉鳴神社の祭事です。
+          今年は四月二十一日に斎行されました。
+          山の恵みに感謝し、村と参拝者の無事を祈る行事として伝えられています。
+        </p>
+        <p>
+          一般の参拝者が拝観できるのは、境内での奉納舞、献酒、社殿前での祈願までです。
+          祭事中は境内の一部に立ち入り制限が設けられる場合があります。
+        </p>
+        <div class="festival-box">
+          <b>参拝される方へ</b><br>
+          巡山祭は地域の祭礼です。写真撮影は可能な範囲で行い、神職・氏子の案内に従ってください。
+        </div>
+      </section>
+
+      <section class="section" id="access">
+        <div class="heading">
+          <div class="mark">四</div>
+          <h2>所在地・交通案内</h2>
+        </div>
+        <p>
+          杉鳴神社は杉守村の山道沿いにあります。
+          周辺には私有地も含まれるため、参拝の際は案内板のある道をご利用ください。
+        </p>
+        <div class="address">
+          <b>所在地</b><br>
+          〒000-0421<br>
+          京都府杉守郡杉守村字杉守山 21番地
+        </div>
+        <p class="small">
+          ※ 山間部のため、天候により林道が滑りやすくなる場合があります。夜間の参拝はお控えください。
+        </p>
+      </section>
+
+    </main>
+
+    <aside class="side">
+      <h3>参拝案内</h3>
+      <ul class="info-list">
+        <li>
+          <b>開門時間</b>
+          9:00〜16:30
+        </li>
+        <li>
+          <b>社務所</b>
+          不定期対応
+        </li>
+        <li>
+          <b>主な祭事</b>
+          巡山祭　四月二十一日
+        </li>
+        <li>
+          <b>御祭神</b>
+          杉鳴様
+        </li>
+      </ul>
+
+      <h3>所在地</h3>
+      <p class="small">
+        〒000-0421<br>
+        京都府杉守郡杉守村字杉守山 21番地
+      </p>
+    </aside>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  このゲームは完全なフィクションです。実在の人物・団体・地名・事件などとは一切関係ありません。
+</div>
+
+</body>
+</html>

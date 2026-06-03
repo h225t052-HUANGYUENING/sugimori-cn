@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杉守村の巡山祭を見に行った記録</title>
+<style>
+:root{
+  --ink:#2f2a25;
+  --muted:#7d756b;
+  --line:#e5d9c6;
+  --bg:#f4efe6;
+  --paper:#fffaf0;
+  --paper2:#fbf3df;
+  --accent:#9b6a36;
+  --red:#9b3f32;
+  --green:#5d745c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px),
+    var(--bg);
+  background-size:28px 28px;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
+  line-height:1.9;
+}
+a{color:#486f91;text-decoration:none}
+a:hover{text-decoration:underline}
+
+.top{
+  border-bottom:1px solid #d8ccb8;
+  background:#efe5d5;
+}
+.top-inner{
+  max-width:860px;
+  margin:0 auto;
+  padding:12px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.back{
+  color:#6f665b;
+  font-size:13px;
+}
+.site-name{
+  font-size:13px;
+  color:#6f665b;
+  letter-spacing:.08em;
+}
+
+.wrap{
+  max-width:860px;
+  margin:34px auto 46px;
+  padding:0 18px;
+}
+
+.note-paper{
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.8) inset,
+    0 12px 32px rgba(90,65,35,.12);
+  position:relative;
+}
+.note-paper:before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:68px;
+  width:1px;
+  background:#e8b7a6;
+  opacity:.75;
+}
+.note-head{
+  padding:34px 38px 24px 96px;
+  border-bottom:2px dotted #ddcdb6;
+}
+.breadcrumb{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:12px;
+}
+h1{
+  margin:0 0 10px;
+  font-size:30px;
+  line-height:1.45;
+  font-weight:800;
+}
+.post-date{
+  color:#8a6b42;
+  font-size:13px;
+  margin-bottom:14px;
+}
+.subtitle{
+  color:#5f574e;
+  font-size:14px;
+  margin:0;
+}
+
+.diary-info{
+  padding:18px 38px 18px 96px;
+  border-bottom:1px solid #eadfce;
+  background:#fff6e7;
+}
+.diary-info dl{
+  margin:0;
+  display:grid;
+  grid-template-columns:88px 1fr;
+  gap:6px 14px;
+  font-size:14px;
+}
+.diary-info dt{
+  color:#9b6a36;
+  font-weight:800;
+}
+.diary-info dd{
+  margin:0;
+  color:#4f463d;
+}
+
+.entry{
+  display:grid;
+  grid-template-columns:70px 1fr;
+  border-bottom:1px solid #eadfce;
+}
+.entry:last-child{
+  border-bottom:0;
+}
+.time{
+  padding:26px 12px 24px 18px;
+  color:#9b6a36;
+  font-weight:800;
+  font-size:13px;
+  text-align:right;
+}
+.body{
+  padding:24px 38px 24px 28px;
+  background:
+    linear-gradient(to bottom, transparent 31px, rgba(210,190,160,.22) 32px);
+  background-size:100% 32px;
+}
+.body h2{
+  margin:0 0 12px;
+  font-size:20px;
+  line-height:1.45;
+  color:#3c332b;
+}
+.body p{
+  margin:0 0 14px;
+}
+.keyword{
+  font-weight:700;
+  color:var(--accent);
+  background:linear-gradient(transparent 62%,rgba(219,178,112,.38) 62%);
+}
+.memo{
+  margin:18px 0;
+  padding:13px 15px;
+  background:#fff4d8;
+  border:1px solid #e8d09b;
+  border-radius:8px;
+  color:#625641;
+  font-size:14px;
+}
+.quote{
+  margin:18px 0;
+  padding:12px 16px;
+  border-left:4px solid #b8a48a;
+  background:#f8f0e2;
+  color:#5b534b;
+  font-size:14px;
+}
+.photo{
+  margin:18px 0;
+  padding:14px 16px;
+  border:1px dashed #cbbba3;
+  background:#f8f1e5;
+  color:#756a5c;
+  font-size:13px;
+}
+.footer{
+  max-width:860px;
+  margin:0 auto 24px;
+  padding:0 18px;
+  text-align:center;
+  color:#8a8177;
+  font-size:12px;
+  line-height:1.7;
+}
+
+@media(max-width:680px){
+  .wrap{margin:20px auto 34px;padding:0 12px}
+  .note-paper:before{left:42px}
+  .note-head{padding:26px 22px 22px 62px}
+  h1{font-size:24px}
+  .diary-info{padding:16px 18px 16px 62px}
+  .diary-info dl{grid-template-columns:72px 1fr}
+  .entry{grid-template-columns:46px 1fr}
+  .time{padding:24px 8px 20px 8px;font-size:12px}
+  .body{padding:22px 18px 22px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="index.html">← Mooriiへ戻る</a>
+    <div class="site-name">個人旅行メモ / 山あい散歩</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="note-paper">
+
+    <header class="note-head">
+      <div class="breadcrumb">2025年4月の記録　&gt;　杉守村</div>
+      <h1>杉守村の巡山祭を見に行った記録</h1>
+      <div class="post-date">投稿日：2025.04.25</div>
+      <p class="subtitle">
+        いわゆる観光イベントというより、村の中で静かに続いている祭礼を、少しだけ見せてもらった日のメモです。
+      </p>
+    </header>
+
+    <section class="diary-info">
+      <dl>
+        <dt>訪問日</dt>
+        <dd>2025年4月21日</dd>
+        <dt>場所</dt>
+        <dd>杉鳴神社</dd>
+        <dt>記録</dt>
+        <dd>個人の旅行記録</dd>
+      </dl>
+    </section>
+
+    <section class="entry">
+      <div class="time">09:40</div>
+      <div class="body">
+        <h2>杉守村に着いた</h2>
+        <p>
+          2025年の春、杉守村で行われる<span class="keyword">巡山祭</span>を見に行きました。
+          杉鳴神社のことを調べていたときに名前を見つけて、ちょうど日程が合ったので寄ってみることにしました。
+        </p>
+        <p>
+          村は思っていたより静かでしたが、神社に近づくにつれて少しずつ人の声が増えていきました。
+          境内の入口にはのぼりが立っていて、地元の人が見学者を案内していました。
+          大きな観光地の祭りほど派手ではないものの、春祭りらしい明るさはちゃんとありました。
+        </p>
+        <div class="photo">
+          メモ：神社へ向かう道。杉林が近く、午前中でも少しひんやりしていた。
+        </div>
+      </div>
+    </section>
+
+    <section class="entry">
+      <div class="time">10:15</div>
+      <div class="body">
+        <h2>受付で聞いたこと</h2>
+        <p>
+          境内の入口付近で、見学者向けの簡単な説明がありました。
+          そのとき、祭礼を取り仕切っているのは昔からこの地域に関わっている
+          <strong>杣木家系</strong>の人たちだと聞きました。
+        </p>
+        <p>
+          「昔からその家が中心になっている」という程度の説明で、詳しい由来までは分かりませんでした。
+          ただ、説明してくれた人の言い方からすると、村の中では当たり前のことのようでした。
+        </p>
+      </div>
+    </section>
+
+    <section class="entry">
+      <div class="time">11:00</div>
+      <div class="body">
+        <h2>献舞を見る</h2>
+        <p>
+          最初に見学できたのは、社殿の前で行われる献舞でした。
+          笛や太鼓の音が境内に響いて、思っていたよりもずっと華やかな雰囲気でした。
+          舞そのものはきちんとした神事らしい落ち着きがありましたが、見学者にも分かりやすいように進行されていて、観光で来た人も見入りやすかったです。
+        </p>
+        <p>
+          境内のまわりでは写真を撮っている人も多く、地元の人が小さな声で見どころを説明してくれる場面もありました。
+          厳かな祭礼というより、村の人たちが外から来た人にも見てもらおうとしている、春らしい明るい行事に見えました。
+        </p>
+      </div>
+    </section>
+
+    <section class="entry">
+      <div class="time">12:20</div>
+      <div class="body">
+        <h2>酒造りの説明</h2>
+        <p>
+          献舞のあと、祭りに使う酒についての説明がありました。
+          「酒造り」と書くと体験イベントのように聞こえますが、実際には祭礼で使う酒をどう扱うかを見せてもらう、という感じです。
+        </p>
+        <p>
+          一般の見学者が見られたのは、この献舞と酒造りの説明まででした。
+          そのあと「本日の公開行事はここまでです」と案内され、観光客は自然に解散する流れになりました。
+        </p>
+      </div>
+    </section>
+
+    <section class="entry">
+      <div class="time">13:10</div>
+      <div class="body">
+        <h2>帰り際に聞こえた話</h2>
+        <p>
+          帰ろうとして神社の外で少し写真を撮っていたとき、村の人同士の会話がたまたま耳に入りました。
+          はっきり聞き取れたわけではないのですが、公開行事のあとにも何か続きがあるような話し方でした。
+        </p>
+        <div class="quote">
+          「観光の人はここまででいいんだよね」<br>
+          「後半部分は明日だから、外の人には出さないって」<br>
+          「今年は杣木さんの方で全部決まってるらしいよ」
+        </div>
+        <p>
+          そのとき初めて、公開されていたものとは別に
+          <span class="keyword">巡山祭後半部分</span>のようなものがあるのかもしれないと思いました。
+          ただ、会話の雰囲気からすると、それは観光客向けに見せるものではなさそうでした。
+        </p>
+        <p>
+          こちらはただの観光客なので、人に見せないと言っているものを無理に見ようとするのは失礼です。
+          気にはなりましたが、そのまま村を出ました。
+        </p>
+        <div class="memo">
+          この部分は、あくまで帰り際に聞こえた会話のメモです。
+          村の人に直接確認したわけではありません。
+        </div>
+      </div>
+    </section>
+
+    <section class="entry">
+      <div class="time">帰宅後</div>
+      <div class="body">
+        <h2>あとから思ったこと</h2>
+        <p>
+          巡山祭は、観光向けに大きく開かれた祭りというより、村の祭礼の一部を外の人にも見せているものなのだと思います。
+          献舞や酒造りの説明は明るく見学しやすかった一方で、帰り際の会話は少し気になっています。
+        </p>
+        <p>
+          とはいえ、地方の祭りには外から来た人が入っていい範囲と、そうではない範囲があるはずです。
+          もし見に行く人がいるなら、案内された範囲で楽しむのが一番いいと思いました。
+        </p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<div class="footer">
+  このゲームは完全なフィクションです。実在の人物・団体・地名・事件などとは一切関係ありません。
+</div>
+
+</body>
+</html>

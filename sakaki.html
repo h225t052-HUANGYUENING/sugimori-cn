@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>榊隆文 医師紹介｜榊病院</title>
+
+  <style>
+    :root{
+      --ink:#1f2d3d;
+      --muted:#66758a;
+      --line:#dce4ee;
+      --bg:#f5f8fb;
+      --card:#ffffff;
+      --main:#176b7a;
+      --main2:#228ca0;
+      --deep:#124552;
+      --shadow:0 10px 28px rgba(24,38,56,.08);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
+      line-height:1.75;
+    }
+
+    a{color:inherit;text-decoration:none;}
+    a:hover{text-decoration:underline;}
+
+    .mini-top{
+      background:#eef5f7;
+      border-bottom:1px solid #d8e5e9;
+      color:#536273;
+      font-size:12px;
+    }
+
+    .mini-inner{
+      max-width:1040px;
+      margin:0 auto;
+      padding:6px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+    }
+
+    .mini-links{display:flex;gap:16px;flex-wrap:wrap;}
+    .mini-links a{color:#536273;}
+
+    .site-header{
+      background:#fff;
+      border-bottom:1px solid var(--line);
+    }
+
+    .header-inner{
+      max-width:1040px;
+      margin:0 auto;
+      padding:18px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+    }
+
+    .hospital-logo{display:flex;align-items:center;gap:13px;}
+
+    .logo-mark{
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:var(--main);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:20px;
+      box-shadow:0 8px 18px rgba(23,107,122,.18);
+    }
+
+    .hospital-name-main{
+      font-size:23px;
+      line-height:1.25;
+      font-weight:850;
+      letter-spacing:.08em;
+      color:#1f3147;
+    }
+
+    .hospital-name-sub{
+      font-size:12px;
+      color:#758295;
+      letter-spacing:.12em;
+      margin-top:2px;
+    }
+
+    .back{
+      font-size:13px;
+      color:#536273;
+      border:1px solid #cfd9e5;
+      border-radius:999px;
+      padding:8px 14px;
+      background:#fff;
+    }
+
+    .back:hover{background:#f4f8fa;text-decoration:none;}
+
+    .main-nav{background:var(--main);}
+
+    .nav-inner{
+      max-width:1040px;
+      margin:0 auto;
+      padding:0 20px;
+      display:flex;
+      flex-wrap:wrap;
+    }
+
+    .nav-inner a{
+      color:#fff;
+      padding:13px 18px;
+      font-size:14px;
+      border-left:1px solid rgba(255,255,255,.17);
+    }
+
+    .nav-inner a:last-child{border-right:1px solid rgba(255,255,255,.17);}
+    .nav-inner a:hover{background:rgba(255,255,255,.13);text-decoration:none;}
+
+    .page-title{
+      background:
+        linear-gradient(90deg, rgba(18,69,82,.94), rgba(23,107,122,.68)),
+        linear-gradient(135deg, #e4f3f6, #ffffff);
+      color:#fff;
+      padding:42px 20px;
+    }
+
+    .page-title-inner{max-width:1040px;margin:0 auto;}
+
+    .kicker{
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.78);
+      margin-bottom:8px;
+    }
+
+    h1{
+      margin:0;
+      font-size:34px;
+      line-height:1.35;
+      letter-spacing:.06em;
+    }
+
+    .subtitle{
+      margin:10px 0 0;
+      color:rgba(255,255,255,.86);
+      font-size:14px;
+    }
+
+    .wrap{
+      max-width:1040px;
+      margin:28px auto 42px;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:24px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:26px;
+      margin-bottom:22px;
+    }
+
+    .section-title{
+      margin:0 0 16px;
+      padding-bottom:10px;
+      border-bottom:2px solid #edf2f7;
+      color:#21334a;
+      font-size:21px;
+      line-height:1.3;
+    }
+
+    .profile{
+      display:grid;
+      grid-template-columns:180px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .photo{
+      width:180px;
+      height:230px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid #d7e3ea;
+      background:linear-gradient(135deg,#dcebef,#ffffff);
+      display:grid;
+      place-items:center;
+      color:#7a8796;
+      font-size:12px;
+      text-align:center;
+    }
+
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+
+    .name{
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:.08em;
+      color:#21334a;
+      margin-bottom:4px;
+    }
+
+    .role{
+      color:var(--main2);
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .text{color:#39485a;font-size:15px;margin:9px 0;}
+
+    .badge-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+
+    .badge{
+      display:inline-block;
+      border:1px solid #cfd9e5;
+      border-radius:999px;
+      padding:3px 10px;
+      font-size:12px;
+      color:#536273;
+      background:#f8fafc;
+    }
+
+    .info-table{width:100%;border-collapse:collapse;font-size:14px;}
+
+    .info-table th,
+    .info-table td{
+      border-bottom:1px solid #edf2f7;
+      padding:11px 6px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    .info-table th{width:28%;color:#536273;font-weight:700;}
+
+    .career-list{display:grid;gap:0;}
+
+    .career-item{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:14px;
+      padding:12px 0;
+      border-bottom:1px solid #edf2f7;
+      font-size:14px;
+    }
+
+    .career-item:last-child{border-bottom:0;}
+    .career-year{color:var(--main);font-weight:800;}
+    .career-text{color:#39485a;}
+
+    .message{
+      background:#fbfdff;
+      border:1px solid #e0e7ef;
+      border-radius:14px;
+      padding:18px;
+      color:#39485a;
+      font-size:15px;
+    }
+
+    .side-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      overflow:hidden;
+    }
+
+    .side-title{
+      background:#eef8fa;
+      border-bottom:1px solid var(--line);
+      padding:13px 16px;
+      font-weight:850;
+      color:#24364d;
+      font-size:15px;
+    }
+
+    .side-content{padding:16px;}
+
+    .side-menu{list-style:none;margin:0;padding:0;}
+    .side-menu li{border-bottom:1px solid #edf2f7;}
+    .side-menu li:last-child{border-bottom:0;}
+    .side-menu a{display:block;padding:11px 0;color:#1b6f87;font-size:14px;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      padding:9px 14px;
+      background:var(--main);
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+      border:1px solid var(--main);
+      margin-top:8px;
+    }
+
+    .btn:hover{background:var(--deep);text-decoration:none;}
+    .small{color:#7a8796;font-size:12px;}
+
+    .footer{
+      background:#21334a;
+      color:rgba(255,255,255,.68);
+      text-align:center;
+      font-size:12px;
+      padding:24px 18px;
+      margin-top:30px;
+    }
+
+    @media(max-width:820px){
+      .wrap{grid-template-columns:1fr;}
+      .profile{grid-template-columns:1fr;}
+      .photo{width:180px;height:230px;}
+      .header-inner{flex-direction:column;align-items:flex-start;}
+    }
+
+    @media(max-width:600px){
+      .mini-inner{flex-direction:column;align-items:flex-start;gap:4px;}
+      h1{font-size:28px;}
+      .career-item{grid-template-columns:1fr;gap:2px;}
+      .info-table th,.info-table td{display:block;width:100%;padding:8px 4px;}
+      .info-table th{border-bottom:0;padding-bottom:0;}
+      .nav-inner{padding:0;overflow-x:auto;flex-wrap:nowrap;}
+      .nav-inner a{white-space:nowrap;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mini-top">
+    <div class="mini-inner">
+      <div>榊病院 公式サイト</div>
+      <div class="mini-links">
+        <a href="hospital.html">榊病院トップ</a>
+        <a href="sakaki_interview.html">院長インタビュー</a>
+        <a href="index.html">Moorii検索へ戻る</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="hospital-logo">
+        <div class="logo-mark">榊</div>
+        <div>
+          <div class="hospital-name-main">榊病院</div>
+          <div class="hospital-name-sub">SAKAKI GENERAL HOSPITAL</div>
+        </div>
+      </div>
+
+      <a class="back" href="hospital.html">← 病院トップへ戻る</a>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a href="#profile">医師紹介</a>
+      <a href="#career">略歴</a>
+      <a href="#message">ご挨拶</a>
+      <a href="sakaki_interview.html">インタビュー</a>
+    </div>
+  </nav>
+
+  <section class="page-title">
+    <div class="page-title-inner">
+      <div class="kicker">Doctor Profile</div>
+      <h1>榊 隆文</h1>
+      <p class="subtitle">榊病院 院長 / 総合診療・外科</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section>
+      <div class="card" id="profile">
+        <h2 class="section-title">医師紹介</h2>
+
+        <div class="profile">
+          <div class="photo">
+            <img src="sakaki_director.jpg" alt="榊隆文 院長写真">
+          </div>
+
+          <div>
+            <div class="name">榊 隆文</div>
+            <div class="role">榊病院 院長 / 総合診療・外科</div>
+
+            <p class="text">
+              杉守村周辺の地域医療、学校保健、在宅医療支援に携わっています。
+              総合診療を中心に、患者さまが日常の中で相談しやすい医療体制づくりを行っています。
+            </p>
+
+            <div class="badge-row">
+              <span class="badge">総合診療</span>
+              <span class="badge">外科</span>
+              <span class="badge">地域医療</span>
+              <span class="badge">学校保健連携</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">基本情報</h2>
+
+        <table class="info-table">
+          <tr>
+            <th>氏名</th>
+            <td>榊 隆文</td>
+          </tr>
+          <tr>
+            <th>役職</th>
+            <td>榊病院 院長</td>
+          </tr>
+          <tr>
+            <th>担当</th>
+            <td>総合診療科 / 外科 / 地域連携</td>
+          </tr>
+          <tr>
+            <th>専門領域</th>
+            <td>地域医療、外科処置、学校健診支援、在宅医療支援</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card" id="career">
+        <h2 class="section-title">略歴</h2>
+
+        <div class="career-list">
+          <div class="career-item">
+            <div class="career-year">2016年3月</div>
+            <div class="career-text">杣木医院に着任。</div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-year">2018年4月</div>
+            <div class="career-text">杣木医院から榊病院への名称変更に伴い、院長に就任。</div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-year">2021年</div>
+            <div class="career-text">地域健診および学校保健連携の体制整備を担当。</div>
+          </div>
+
+          <div class="career-item">
+            <div class="career-year">現在</div>
+            <div class="career-text">榊病院院長として、地域医療支援と総合診療を行う。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="message">
+        <h2 class="section-title">ご挨拶</h2>
+
+        <div class="message">
+          <p>
+            榊病院は、杉守村とその周辺地域に暮らす皆さまが、日々の体調や健康について気軽に相談できる医療機関であることを目指しています。
+          </p>
+          <p>
+            地域の学校、行政、周辺医療機関と連携しながら、外来診療だけでなく、健診や在宅医療支援にも取り組んでまいります。
+          </p>
+          <p>
+            これからも、地域に根ざした医療を提供できるよう努めてまいります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="side-card">
+        <div class="side-title">関連ページ</div>
+        <div class="side-content">
+          <ul class="side-menu">
+            <li><a href="hospital.html">榊病院トップ</a></li>
+            <li><a href="sakaki_interview.html">院長インタビュー</a></li>
+            <li><a href="surgery_report.html">手術出台率報告（10年）</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-title">診療担当</div>
+        <div class="side-content">
+          <p class="small">
+            総合診療科・外科・地域連携を中心に担当しています。
+          </p>
+          <a class="btn" href="sakaki_interview.html">インタビューを見る</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    このサイトは架空の病院サイトです。実在の人物・団体・地名・医療機関とは関係ありません。
+  </footer>
+</body>
+</html>

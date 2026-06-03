@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>手術出台率報告（10年）｜榊病院</title>
+
+  <style>
+    :root{
+      --ink:#1f2d3d;
+      --muted:#66758a;
+      --line:#dce4ee;
+      --bg:#f5f8fb;
+      --card:#ffffff;
+      --main:#176b7a;
+      --main2:#228ca0;
+      --deep:#124552;
+      --soft:#eef8fa;
+      --red:#9b2f3f;
+      --shadow:0 10px 28px rgba(24,38,56,.08);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
+      line-height:1.75;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    a:hover{
+      text-decoration:underline;
+    }
+
+    .top{
+      background:#fff;
+      border-bottom:1px solid var(--line);
+    }
+
+    .top-inner{
+      max-width:1000px;
+      margin:0 auto;
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .back{
+      font-size:13px;
+      color:#536273;
+      border:1px solid #cfd9e5;
+      border-radius:999px;
+      padding:8px 14px;
+      background:#fff;
+    }
+
+    .back:hover{
+      background:#f4f8fa;
+      text-decoration:none;
+    }
+
+    .brand{
+      font-weight:800;
+      color:#21334a;
+      letter-spacing:.05em;
+      font-size:14px;
+    }
+
+    .hero{
+      background:
+        linear-gradient(90deg, rgba(18,69,82,.94), rgba(23,107,122,.72)),
+        linear-gradient(135deg, #e4f3f6, #ffffff);
+      color:#fff;
+      padding:40px 20px;
+    }
+
+    .hero-inner{
+      max-width:1000px;
+      margin:0 auto;
+    }
+
+    .kicker{
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.78);
+      margin-bottom:8px;
+    }
+
+    h1{
+      margin:0;
+      font-size:34px;
+      line-height:1.35;
+      letter-spacing:.05em;
+    }
+
+    .subtitle{
+      margin:10px 0 0;
+      color:rgba(255,255,255,.88);
+      font-size:14px;
+    }
+
+    .wrap{
+      max-width:1000px;
+      margin:28px auto 42px;
+      padding:0 20px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:26px;
+      margin-bottom:20px;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .meta-box{
+      border:1px solid #e0e7ef;
+      border-radius:12px;
+      padding:12px 14px;
+      background:#fbfdff;
+    }
+
+    .meta-box .label{
+      font-size:11px;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:4px;
+    }
+
+    .meta-box .value{
+      font-size:14px;
+      color:#24364d;
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .section-title{
+      margin:0 0 14px;
+      padding-bottom:10px;
+      border-bottom:2px solid #edf2f7;
+      color:#21334a;
+      font-size:21px;
+      line-height:1.3;
+    }
+
+    .muted{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .chart-wrap{
+      margin-top:18px;
+      border:1px solid #dfe7ef;
+      border-radius:14px;
+      background:#fcfeff;
+      padding:18px 18px 10px;
+      overflow-x:auto;
+    }
+
+    .chart-title{
+      font-size:15px;
+      font-weight:800;
+      color:#21334a;
+      margin-bottom:10px;
+    }
+
+    svg{
+      width:100%;
+      min-width:760px;
+      height:auto;
+      display:block;
+    }
+
+    .summary{
+      background:#f7fbfc;
+      border:1px solid #ddebf0;
+      border-radius:12px;
+      padding:16px 18px;
+      margin-top:18px;
+      color:#39485a;
+      font-size:14px;
+    }
+
+    .summary strong{
+      color:#145867;
+    }
+
+    .note{
+      background:#fff9e8;
+      border-left:4px solid #d0a43a;
+      color:#66522a;
+      border-radius:10px;
+      padding:13px 15px;
+      font-size:13px;
+      margin-top:16px;
+    }
+
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:14px;
+      font-size:14px;
+    }
+
+    .table th,
+    .table td{
+      border-bottom:1px solid #edf2f7;
+      padding:10px 8px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    .table th{
+      width:20%;
+      color:#536273;
+      font-weight:700;
+    }
+
+    .footer{
+      background:#21334a;
+      color:rgba(255,255,255,.68);
+      text-align:center;
+      font-size:12px;
+      padding:24px 18px;
+      margin-top:30px;
+    }
+
+    @media(max-width:800px){
+      .meta{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media(max-width:600px){
+      h1{
+        font-size:28px;
+      }
+
+      .top-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .meta{
+        grid-template-columns:1fr;
+      }
+
+      .card{
+        padding:20px;
+      }
+
+      .table th,
+      .table td{
+        display:block;
+        width:100%;
+        padding:8px 4px;
+      }
+
+      .table th{
+        border-bottom:0;
+        padding-bottom:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <a class="back" href="hospital.html">← 榊病院トップへ戻る</a>
+      <div class="brand">榊病院｜院内資料</div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Internal Report</div>
+      <h1>手術出台率報告（10年）</h1>
+      <p class="subtitle">資料管理室整理資料 / 閲覧用簡易版</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="meta">
+        <div class="meta-box">
+          <div class="label">資料番号</div>
+          <div class="value">SKK-RPT-10Y-042</div>
+        </div>
+        <div class="meta-box">
+          <div class="label">管理部門</div>
+          <div class="value">榊病院 資料管理室</div>
+        </div>
+        <div class="meta-box">
+          <div class="label">集計期間</div>
+          <div class="value">2016年度〜2025年度</div>
+        </div>
+        <div class="meta-box">
+          <div class="label">対象分類</div>
+          <div class="value">器官移植手術</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">器官移植手術出台率 推移</h2>
+      <p class="muted">
+        下記は2016年度から2025年度までの器官移植手術出台率の推移を示したものです。
+      </p>
+
+      <div class="chart-wrap">
+        <div class="chart-title">器官移植手術出台率（2016年度〜2025年度）</div>
+
+        <svg viewBox="0 0 900 420" role="img" aria-label="器官移植手術出台率の推移グラフ">
+          <!-- chart area -->
+          <rect x="90" y="40" width="740" height="280" fill="#ffffff" stroke="#dce4ee"/>
+
+          <!-- horizontal grid -->
+          <line x1="90" y1="320" x2="830" y2="320" stroke="#dce4ee"/>
+          <line x1="90" y1="264" x2="830" y2="264" stroke="#e8eef4"/>
+          <line x1="90" y1="208" x2="830" y2="208" stroke="#e8eef4"/>
+          <line x1="90" y1="152" x2="830" y2="152" stroke="#e8eef4"/>
+          <line x1="90" y1="96"  x2="830" y2="96"  stroke="#e8eef4"/>
+          <line x1="90" y1="40"  x2="830" y2="40"  stroke="#e8eef4"/>
+
+          <!-- y labels -->
+          <text x="52" y="325" font-size="12" fill="#66758a">40%</text>
+          <text x="52" y="269" font-size="12" fill="#66758a">50%</text>
+          <text x="52" y="213" font-size="12" fill="#66758a">60%</text>
+          <text x="52" y="157" font-size="12" fill="#66758a">70%</text>
+          <text x="52" y="101" font-size="12" fill="#66758a">80%</text>
+          <text x="52" y="45"  font-size="12" fill="#66758a">90%</text>
+
+          <!-- x ticks -->
+          <line x1="120" y1="320" x2="120" y2="326" stroke="#9fb3c4"/>
+          <line x1="198" y1="320" x2="198" y2="326" stroke="#9fb3c4"/>
+          <line x1="276" y1="320" x2="276" y2="326" stroke="#9fb3c4"/>
+          <line x1="354" y1="320" x2="354" y2="326" stroke="#9fb3c4"/>
+          <line x1="432" y1="320" x2="432" y2="326" stroke="#9fb3c4"/>
+          <line x1="510" y1="320" x2="510" y2="326" stroke="#9fb3c4"/>
+          <line x1="588" y1="320" x2="588" y2="326" stroke="#9fb3c4"/>
+          <line x1="666" y1="320" x2="666" y2="326" stroke="#9fb3c4"/>
+          <line x1="744" y1="320" x2="744" y2="326" stroke="#9fb3c4"/>
+          <line x1="822" y1="320" x2="822" y2="326" stroke="#9fb3c4"/>
+
+          <!-- x labels -->
+          <text x="102" y="348" font-size="12" fill="#66758a">2016</text>
+          <text x="180" y="348" font-size="12" fill="#66758a">2017</text>
+          <text x="258" y="348" font-size="12" fill="#66758a">2018</text>
+          <text x="336" y="348" font-size="12" fill="#66758a">2019</text>
+          <text x="414" y="348" font-size="12" fill="#66758a">2020</text>
+          <text x="492" y="348" font-size="12" fill="#66758a">2021</text>
+          <text x="570" y="348" font-size="12" fill="#66758a">2022</text>
+          <text x="648" y="348" font-size="12" fill="#66758a">2023</text>
+          <text x="726" y="348" font-size="12" fill="#66758a">2024</text>
+          <text x="804" y="348" font-size="12" fill="#66758a">2025</text>
+
+          <!-- highlight area from 2018 -->
+          <rect x="237" y="40" width="593" height="280" fill="rgba(34,140,160,0.06)"/>
+          <text x="250" y="58" font-size="12" fill="#228ca0">8年前以降の増加区間</text>
+
+          <!-- line -->
+          <polyline
+            fill="none"
+            stroke="#176b7a"
+            stroke-width="4"
+            points="
+              120,280
+              198,264
+              276,208
+              354,180
+              432,163
+              510,152
+              588,141
+              666,130
+              744,124
+              822,118
+            "/>
+
+          <!-- points -->
+          <circle cx="120" cy="280" r="5" fill="#176b7a"/>
+          <circle cx="198" cy="264" r="5" fill="#176b7a"/>
+          <circle cx="276" cy="208" r="5" fill="#176b7a"/>
+          <circle cx="354" cy="180" r="5" fill="#176b7a"/>
+          <circle cx="432" cy="163" r="5" fill="#176b7a"/>
+          <circle cx="510" cy="152" r="5" fill="#176b7a"/>
+          <circle cx="588" cy="141" r="5" fill="#176b7a"/>
+          <circle cx="666" cy="130" r="5" fill="#176b7a"/>
+          <circle cx="744" cy="124" r="5" fill="#176b7a"/>
+          <circle cx="822" cy="118" r="5" fill="#176b7a"/>
+
+          <!-- value labels -->
+          <text x="108" y="270" font-size="12" fill="#124552">47%</text>
+          <text x="186" y="254" font-size="12" fill="#124552">50%</text>
+          <text x="264" y="198" font-size="12" fill="#124552">60%</text>
+          <text x="342" y="170" font-size="12" fill="#124552">65%</text>
+          <text x="420" y="153" font-size="12" fill="#124552">68%</text>
+          <text x="498" y="142" font-size="12" fill="#124552">70%</text>
+          <text x="576" y="131" font-size="12" fill="#124552">72%</text>
+          <text x="654" y="120" font-size="12" fill="#124552">74%</text>
+          <text x="732" y="114" font-size="12" fill="#124552">75%</text>
+          <text x="810" y="108" font-size="12" fill="#124552">76%</text>
+
+          <!-- axis labels -->
+          <text x="18" y="28" font-size="12" fill="#66758a">出台率</text>
+          <text x="838" y="340" font-size="12" fill="#66758a">年度</text>
+        </svg>
+      </div>
+
+      <div class="summary">
+        <strong>概要：</strong>
+        器官移植手術の出台率は、集計期間を通して一貫して上昇しています。
+        特に<strong>2018年度以降</strong>は、それ以前と比較して一定の伸びが見られ、
+        その後は大きな変動なく、緩やかな上昇傾向を維持しています。
+      </div>
+
+      <table class="table">
+        <tr>
+          <th>主な傾向</th>
+          <td>2016年度〜2017年度は緩やかな上昇、2018年度以降は上昇幅が拡大し、その後は安定的に増加。</td>
+        </tr>
+        <tr>
+          <th>対象範囲</th>
+          <td>院内分類上「器官移植手術」に該当する症例の年度別集計。</td>
+        </tr>
+        <tr>
+          <th>備考</th>
+          <td>本資料は内部閲覧用の簡易集計資料です。詳細記録は別紙管理資料を参照してください。</td>
+        </tr>
+      </table>
+
+      <div class="note">
+        ※ 本ページは院内整理用の簡易表示です。数値は年度集計時点の記録に基づきます。
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    このサイトは架空の病院サイトです。実在の人物・団体・地名・医療機関とは関係ありません。
+  </footer>
+</body>
+</html>

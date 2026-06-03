@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高城真紀 — プロフィール</title>
+
+<style>
+:root{
+  --green:#06c755;
+  --text:#1f2328;
+  --muted:#7b8794;
+  --line:#e1e5ea;
+  --bg:#f4f6f8;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#f2f4f7;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
+}
+
+a{color:inherit;text-decoration:none;}
+
+.phone{
+  width:min(430px,100%);
+  min-height:100vh;
+  margin:0 auto;
+  background:var(--bg);
+  box-shadow:0 0 28px rgba(0,0,0,.14);
+  display:flex;
+  flex-direction:column;
+}
+
+.header{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:14px 16px 12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.back{
+  font-size:13px;
+  color:#5f6b78;
+}
+
+.back:hover{text-decoration:underline;}
+
+.appname{
+  font-size:12px;
+  color:#9aa3ad;
+}
+
+.title{
+  font-size:25px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.subtitle{
+  margin-top:4px;
+  color:#7b8794;
+  font-size:12px;
+}
+
+.content{
+  flex:1;
+  padding:16px;
+}
+
+.profile-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(30,42,56,.05);
+}
+
+.cover{
+  height:118px;
+  background:
+    linear-gradient(135deg,rgba(36,52,71,.78),rgba(107,124,143,.48)),
+    linear-gradient(135deg,#dfe7ee,#f6efe4);
+  position:relative;
+}
+
+.photo{
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  border:5px solid #fff;
+  background:#fff;
+  position:absolute;
+  left:18px;
+  bottom:-46px;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+
+.photo img,
+.mini-avatar img,
+.modal-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+
+.profile-body{
+  padding:54px 18px 18px;
+}
+
+.name-row{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.name{
+  font-size:23px;
+  font-weight:800;
+}
+
+.handle{
+  color:#7b8794;
+  font-size:13px;
+}
+
+.bio{
+  margin-top:12px;
+  background:#f8fafc;
+  border:1px solid #edf0f3;
+  border-radius:14px;
+  padding:12px;
+  font-size:13px;
+  line-height:1.8;
+  color:#3f4b57;
+}
+
+.cert{
+  display:inline-block;
+  margin-bottom:6px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:#edf3f8;
+  color:#4f6478;
+  font-size:12px;
+  font-weight:700;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid #eef1f4;
+  color:#7b8794;
+  font-size:12px;
+}
+
+.stat strong{
+  color:#1f2328;
+  font-size:14px;
+}
+
+.section-title{
+  margin:18px 4px 8px;
+  color:#8793a0;
+  font-size:12px;
+}
+
+.post{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(30,42,56,.04);
+}
+
+.post-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:9px;
+}
+
+.mini-avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  overflow:hidden;
+}
+
+.post-name{
+  font-size:13px;
+  font-weight:700;
+}
+
+.post-date{
+  color:#9aa3ad;
+  font-size:11px;
+  margin-top:1px;
+}
+
+.post-text{
+  font-size:14px;
+  line-height:1.75;
+  color:#2f3842;
+}
+
+.private-note{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#f8fafc;
+  border:1px solid #edf0f3;
+  color:#5f6b78;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.scroll-space{
+  height:180px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  color:#a0a8b2;
+  font-size:12px;
+  padding-bottom:18px;
+}
+
+.footer{
+  padding:18px 16px 22px;
+  text-align:center;
+  font-size:11px;
+  line-height:1.7;
+  color:#8a96a3;
+}
+
+.modal-mask{
+  position:fixed;
+  inset:0;
+  background:rgba(17,24,39,.34);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:99;
+  padding:20px;
+}
+
+.modal-mask.show{
+  display:flex;
+}
+
+.modal{
+  width:min(360px,100%);
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.22);
+  text-align:center;
+}
+
+.modal-avatar{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  margin:0 auto 12px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 0 0 5px #f3f5f7;
+}
+
+.modal-title{
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.modal-text{
+  color:#5f6b78;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:16px;
+}
+
+.modal-buttons{
+  display:flex;
+  gap:10px;
+}
+
+.modal-btn{
+  flex:1;
+  border:0;
+  border-radius:12px;
+  padding:11px 12px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.modal-btn.secondary{
+  background:#e9edf1;
+  color:#5f6b78;
+}
+
+.modal-btn.primary{
+  background:var(--green);
+  color:#fff;
+}
+
+@media(max-width:480px){
+  .phone{box-shadow:none;}
+}
+</style>
+</head>
+
+<body>
+<div class="phone">
+
+  <header class="header">
+    <div class="topline">
+      <a class="back" href="takashiro_add.html">← 友だち申請に戻る</a>
+      <div class="appname">Profile</div>
+    </div>
+
+    <div class="title">プロフィール</div>
+    <div class="subtitle">ユーザーの公開プロフィールを表示しています。</div>
+  </header>
+
+  <main class="content">
+
+    <section class="profile-card">
+      <div class="cover">
+        <div class="photo">
+          <img src="maki_eagle.png" alt="高城真紀">
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <div class="name-row">
+          <div class="name">高城 真紀</div>
+          <div class="handle">@maki_t</div>
+        </div>
+
+        <div class="bio">
+          <span class="cert">京都市在住 / 警察官</span><br>
+          仕事と暮らしの記録。<br>
+          返信は遅めです。必要な連絡はメッセージでお願いします。
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>24</strong><br>フォロー中</div>
+          <div class="stat"><strong>91</strong><br>フォロワー</div>
+          <div class="stat"><strong>非公開</strong><br>連絡先</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title">最近の投稿</div>
+
+    <article class="post">
+      <div class="post-head">
+        <div class="mini-avatar"><img src="maki_eagle.png" alt="高城真紀"></div>
+        <div>
+          <div class="post-name">高城 真紀</div>
+          <div class="post-date"><span data-date="-3"></span> 21:08</div>
+        </div>
+      </div>
+      <div class="post-text">
+        夜勤明け。コンビニのコーヒーでなんとか起きてる。<br>
+        最近、前より眠りが浅い気がする。
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div class="mini-avatar"><img src="maki_eagle.png" alt="高城真紀"></div>
+        <div>
+          <div class="post-name">高城 真紀</div>
+          <div class="post-date"><span data-date="-17"></span> 18:42</div>
+        </div>
+      </div>
+      <div class="post-text">
+        駅前の花屋で小さな花束を買った。<br>
+        こういうものを選ぶ時間だけは、昔から少し落ち着く。
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div class="mini-avatar"><img src="maki_eagle.png" alt="高城真紀"></div>
+        <div>
+          <div class="post-name">高城 真紀</div>
+          <div class="post-date"><span data-date="-45"></span> 23:11</div>
+        </div>
+      </div>
+      <div class="post-text">
+        今でも、あの時一緒に連れて出ればよかったと思うことがある。<br>
+        せめて誕生日だけは忘れないように、毎年贈り物を送っている。
+        <div class="private-note">
+          十年前からは、毎年新しいスマートフォンにしている。<br>
+          直接話せなくても、どこかでつながっていられる気がしたから。
+        </div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div class="mini-avatar"><img src="maki_eagle.png" alt="高城真紀"></div>
+        <div>
+          <div class="post-name">高城 真紀</div>
+          <div class="post-date"><span data-date="-82"></span> 07:36</div>
+        </div>
+      </div>
+      <div class="post-text">
+        朝から書類整理。昔の住所を書く欄で、少し手が止まった。<br>
+        もう戻ることはないと思っていた場所ほど、変に覚えている。
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <div class="mini-avatar"><img src="maki_eagle.png" alt="高城真紀"></div>
+        <div>
+          <div class="post-name">高城 真紀</div>
+          <div class="post-date"><span data-date="-120"></span> 20:05</div>
+        </div>
+      </div>
+      <div class="post-text">
+        仕事帰りにスーパーへ。冷蔵庫の中身を見ないで買い物すると、同じものばかり増える。
+      </div>
+    </article>
+
+    <div class="scroll-space">
+      ページ下部まで表示されました
+    </div>
+
+  </main>
+
+  <div class="footer">
+    このゲームは完全なフィクションです。実在の人物・団体・地名・事件などとは一切関係ありません。
+  </div>
+
+</div>
+
+<div class="modal-mask" id="approvedModal">
+  <div class="modal">
+    <div class="modal-avatar">
+      <img src="maki_eagle.png" alt="高城真紀">
+    </div>
+    <div class="modal-title">友だち申請が承認されました</div>
+    <div class="modal-text">
+      高城真紀があなたの友だち申請を承認しました。<br>
+      メッセージを開きますか？
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn secondary" onclick="closeModal()">あとで</button>
+      <button class="modal-btn primary" onclick="location.href='takashiro_chat.html'">メッセージを開く</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function formatDate(offsetDays){
+  const date = new Date();
+  date.setDate(date.getDate() + offsetDays);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}/${m}/${d}`;
+}
+
+document.querySelectorAll("[data-date]").forEach(el=>{
+  const offset = Number(el.dataset.date || 0);
+  el.textContent = formatDate(offset);
+});
+
+let modalShown = false;
+
+function showModal(){
+  if(modalShown) return;
+  modalShown = true;
+  document.getElementById('approvedModal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('approvedModal').classList.remove('show');
+}
+
+window.addEventListener('scroll', ()=>{
+  const scrollPosition = window.innerHeight + window.scrollY;
+  const pageHeight = document.documentElement.scrollHeight;
+
+  if(scrollPosition >= pageHeight - 20){
+    showModal();
+  }
+});
+</script>
+
+</body>
+</html>
